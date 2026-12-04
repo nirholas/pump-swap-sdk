@@ -28,6 +28,8 @@ const swapSolanaState = await onlineSdk.swapSolanaState(poolKey, user);
 coin's) and the v1 instruction otherwise. Pricing and slippage are identical.
 
 ```typescript
+import { supportsTradeV2 } from "@pump-fun/pump-swap-sdk";
+
 const slippage = 1; // percent
 
 const buy = await PUMP_AMM_SDK.buyQuoteInput(swapSolanaState, quoteToSpend, slippage, {

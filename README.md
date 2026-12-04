@@ -77,7 +77,7 @@ const liquiditySolanaState = await onlineSdk.liquiditySolanaState(
 );
 
 // When the base input changes
-const { quote, lpToken } =
+const { quote: quoteFromBase, lpToken: lpTokenFromBase } =
   PUMP_AMM_SDK.depositAutocompleteQuoteAndLpTokenFromBase(
     liquiditySolanaState,
     base,
@@ -85,16 +85,17 @@ const { quote, lpToken } =
   );
 
 // When the quote input changes
-const { base, lpToken } =
+const { base: baseFromQuote, lpToken: lpTokenFromQuote } =
   PUMP_AMM_SDK.depositAutocompleteBaseAndLpTokenFromQuote(
     liquiditySolanaState,
     quote,
     slippage,
   );
 
+// Deposit with the LP amount from whichever input the user edited last
 const depositInstructions = await PUMP_AMM_SDK.depositInstructions(
   liquiditySolanaState,
-  lpToken,
+  lpTokenFromBase,
   slippage,
 );
 ```
@@ -331,7 +332,7 @@ const liquiditySolanaState = await onlineSdk.liquiditySolanaState(
 const { base, quote } =
   PUMP_AMM_SDK.withdrawAutoCompleteBaseAndQuoteFromLpToken(
     liquiditySolanaState,
-    lpAmount,
+    lpToken,
     slippage,
   );
 
@@ -421,6 +422,7 @@ and the quote mint:
 import {
   canonicalPumpPoolPda,
   canonicalPoolQuoteMint,
+  USDC_MINT,
 } from "@pump-fun/pump-swap-sdk";
 
 canonicalPumpPoolPda(mint); // SOL coin (quote = legacy WSOL)
@@ -538,6 +540,7 @@ from pump-amm `compute_fees`:
   `admin_set_coin_creator` no longer exist (nor their SDK builders).
 
 ```typescript
+import BN from "bn.js";
 import { PumpAmmAdminSdk } from "@pump-fun/pump-swap-sdk";
 
 // Admin: turn the feature on (also grows the GlobalConfig account after the upgrade)
