@@ -4,6 +4,7 @@
   "description": "Official SDK for interacting with Pump Swap AMM protocol on Solana",
   "main": "./dist/index.js",
   "module": "./dist/esm/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
