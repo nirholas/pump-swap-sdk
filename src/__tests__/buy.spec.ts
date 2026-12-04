@@ -2,8 +2,6 @@ import { expect } from "chai";
 import BN from "bn.js";
 import { clusterApiUrl, Connection, PublicKey } from "@solana/web3.js";
 import {
-  getAccount,
-  getMint,
   MintLayout,
   NATIVE_MINT,
   RawMint,

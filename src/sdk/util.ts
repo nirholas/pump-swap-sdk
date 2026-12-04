@@ -20,7 +20,7 @@ export function fee(amount: BN, basisPoints: BN): BN {
 export function getPumpAmmProgram(connection: Connection): Program<PumpAmm> {
   return new Program(
     pumpAmmIdl as PumpAmm,
-    new AnchorProvider(connection, null as any, {}),
+    new AnchorProvider(connection, null as unknown as AnchorProvider["wallet"], {}),
   );
 }
 

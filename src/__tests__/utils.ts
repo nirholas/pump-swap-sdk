@@ -64,7 +64,7 @@ export function feeTier(
 export function createFeeConfigFromGlobalConfig(
   globalConfig: GlobalConfig,
 ): FeeConfig {
-  let fees: Fees = {
+  const fees: Fees = {
     lpFeeBps: globalConfig.lpFeeBasisPoints,
     protocolFeeBps: globalConfig.protocolFeeBasisPoints,
     creatorFeeBps: globalConfig.coinCreatorFeeBasisPoints,

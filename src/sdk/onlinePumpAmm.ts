@@ -10,7 +10,6 @@ import {
   canonicalPoolQuoteMint,
   coinCreatorVaultAtaPda,
   coinCreatorVaultAuthorityPda,
-  feeSharingConfigPda,
   GLOBAL_CONFIG_PDA,
   GLOBAL_VOLUME_ACCUMULATOR_PDA,
   poolPda,
@@ -38,7 +37,7 @@ import {
   SwapSolanaState,
   UserVolumeAccumulator,
 } from "../types/sdk";
-import { getPumpAmmProgram, isPumpPool } from "./util";
+import { getPumpAmmProgram } from "./util";
 import BN from "bn.js";
 import { MultiHopPoolQuoteHop } from "./multiHop";
 import { currentDayTokens, totalUnclaimedTokens } from "./tokenIncentives";
@@ -628,9 +627,9 @@ export class OnlinePumpAmmSdk {
       quoteTokenProgram,
     ));
 
-    let coinCreatorVaultAuthority = coinCreatorVaultAuthorityPda(coinCreator);
+    const coinCreatorVaultAuthority = coinCreatorVaultAuthorityPda(coinCreator);
 
-    let coinCreatorVaultAta = coinCreatorVaultAtaPda(
+    const coinCreatorVaultAta = coinCreatorVaultAtaPda(
       coinCreatorVaultAuthority,
       quoteMint,
       quoteTokenProgram,

@@ -166,7 +166,7 @@ export interface TradeOptions {
 }
 
 export const OFFLINE_PUMP_AMM_PROGRAM = getPumpAmmProgram(
-  null as any as Connection,
+  null as unknown as Connection,
 );
 
 export class PumpAmmSdk {

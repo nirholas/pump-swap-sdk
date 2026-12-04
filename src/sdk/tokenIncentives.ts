@@ -17,7 +17,7 @@ export function totalUnclaimedTokens(
     return result;
   }
 
-  let currentTimestampBn = new BN(currentTimestamp);
+  const currentTimestampBn = new BN(currentTimestamp);
 
   if (currentTimestampBn.lt(startTime)) {
     return result;
@@ -74,7 +74,7 @@ export function currentDayTokens(
     return new BN(0);
   }
 
-  let currentTimestampBn = new BN(currentTimestamp);
+  const currentTimestampBn = new BN(currentTimestamp);
 
   if (currentTimestampBn.lt(startTime) || currentTimestampBn.gt(endTime)) {
     return new BN(0);

@@ -17,19 +17,16 @@ import {
   TOKEN_PROGRAM_ID,
 } from "@solana/spl-token";
 import {
-  canonicalPumpPoolPda,
   coinCreatorVaultAtaPda,
   coinCreatorVaultAuthorityPda,
-  GLOBAL_CONFIG_PDA,
   PUMP_AMM_EVENT_AUTHORITY_PDA,
   PUMP_AMM_PROGRAM_ID,
   pumpPda,
 } from "../sdk/pda";
 import { USDC_MINT } from "../sdk/fees";
-import { OFFLINE_PUMP_AMM_PROGRAM, PUMP_AMM_SDK } from "../sdk/offlinePumpAmm";
+import { PUMP_AMM_SDK } from "../sdk/offlinePumpAmm";
 import { OnlinePumpAmmSdk } from "../sdk/onlinePumpAmm";
-import { PumpAmmAdminSdk } from "../sdk/pumpAmmAdmin";
-import { CollectCoinCreatorFeeSolanaState, GlobalConfig } from "../types/sdk";
+import { CollectCoinCreatorFeeSolanaState } from "../types/sdk";
 import {
   accountKey,
   CLOSE_ACCOUNT_TAG,

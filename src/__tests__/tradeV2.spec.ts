@@ -73,12 +73,6 @@ function shape(instructions: TransactionInstruction[]): string[] {
   });
 }
 
-function pumpAmmInstruction(
-  instructions: TransactionInstruction[],
-): TransactionInstruction {
-  return instructions.find((ix) => ix.programId.equals(PUMP_AMM_PROGRAM_ID))!;
-}
-
 const baseMintAccount: RawMint = {
   mintAuthorityOption: 0,
   mintAuthority: PublicKey.unique(),

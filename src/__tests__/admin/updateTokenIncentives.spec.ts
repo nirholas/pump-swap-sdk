@@ -12,7 +12,7 @@ import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
 const MAX_DAYS = 30;
 
 describe("updateTokenIncentives", () => {
-  let connection = new Connection(clusterApiUrl("devnet"), "confirmed");
+  const connection = new Connection(clusterApiUrl("devnet"), "confirmed");
   const sdk = new PumpAmmAdminSdk(connection);
 
   it("should build the instruction successfully", async () => {
