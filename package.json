@@ -59,7 +59,6 @@
     "@babel/preset-env": "^7.22.20",
     "@babel/preset-typescript": "^7.22.15",
     "@semantic-release/git": "^10.0.1",
-    "@types/bn.js": "^5.1.6",
     "@types/chai": "^4.3.6",
     "@types/jest": "^29.5.5",
     "@types/node": "^20.8.2",
@@ -81,6 +80,7 @@
     "@coral-xyz/anchor": "^0.31.1",
     "@solana/spl-token": "^0.4.9",
     "@solana/web3.js": "^1.98.2",
+    "@types/bn.js": "^5.1.6",
     "bn.js": "^5.2.2",
     "bs58": "^6.0.0"
   },
