@@ -700,12 +700,16 @@ npm test            # jest, specs in src/__tests__
 - `src/__tests__/negativeVirtualQuoteReserves.spec.ts` checks all four quote functions against an
   independent constant-product reference at negative virtual reserves, decodes a negative
   `i128` from raw pool bytes, and proves a fee sweep does not move any builder's limits.
-- Three upstream specs need the network: `buy.spec.ts` "debug quote errors" (two cases) reads
-  the live devnet fee config, and `buyQuoteSimulation.spec.ts` simulates against a local
-  validator on `127.0.0.1:8899`. They fail offline.
-- `dist/` is the published build, copied from the npm tarball. The repository carries no tsup
-  config, so `npm run build` does not regenerate it; refresh `dist/` from the next release
-  tarball instead.
+- `src/__tests__/buy.spec.ts` prices two real devnet buys offline against a pinned fee schedule, so
+  it does not depend on devnet's live `FeeConfig`.
+- `src/__tests__/buyQuoteSimulation.spec.ts` simulates against a local validator on
+  `127.0.0.1:8899` with the mainnet pump-amm accounts cloned in. The jest global setup probes the
+  port and skips that suite when nothing answers.
+- `src/__tests__/toolingGlob.spec.ts` runs the glob-calling code of jest and eslint, because
+  `package.json` forces every `glob` to 14.x and a tool still written for the glob 7 callback API
+  only fails when that code path runs.
+- `dist/` is gitignored. `npm run build` (tsup) emits it, and the jest global setup builds it when
+  it is missing, because `packageTypings.spec.ts` checks the published declarations.
 
 ## License
 
