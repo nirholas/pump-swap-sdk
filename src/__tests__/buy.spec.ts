@@ -2,7 +2,6 @@ import { expect } from "chai";
 import BN from "bn.js";
 import { clusterApiUrl, Connection, PublicKey } from "@solana/web3.js";
 import {
-  MintLayout,
   NATIVE_MINT,
   RawMint,
 } from "@solana/spl-token";
@@ -124,143 +123,95 @@ describe("buyBaseInput with fees", () => {
     expect(result.maxQuote.toString()).eq(expectedMaxQuote.toString());
   });
 
-  describe("debug quote errors", () => {
+  // The two cases below are real devnet buys. They are priced offline against the fee schedule
+  // that was live when the buys were made (the lowest market-cap tier, which a dummy mint supply
+  // of 1 selects) so the result does not move when devnet's FeeConfig is edited.
+  describe("devnet buys priced with a pinned fee schedule", () => {
+    const baseMint = PublicKey.unique();
+    const pinnedPool = {
+      baseMint,
+      creator: pumpPoolAuthorityPda(baseMint),
+      coinCreator: PublicKey.unique(),
+    };
+    const pinnedFeeConfig: FeeConfig = {
+      admin: PublicKey.unique(),
+      flatFees: fees(25, 5, 0),
+      feeTiers: [feeTier(0, fees(2, 93, 30)), feeTier(420_000_000_000, fees(20, 5, 95))],
+      stableFeeTiers: [],
+      exoticFlatFees: ZERO_FEES,
+    };
+    const baseReserve = new BN(1_000_000_000_000_000);
+
+    const priceBase = (base: BN, quoteReserve: BN) =>
+      buyBaseInput({
+        base,
+        slippage: 0,
+        baseReserve,
+        quoteReserve,
+        globalConfig,
+        baseMintAccount,
+        ...pinnedPool,
+        feeConfig: pinnedFeeConfig,
+      });
+    const priceQuote = (quote: BN, quoteReserve: BN) =>
+      buyQuoteInput({
+        quote,
+        slippage: 0,
+        baseReserve,
+        quoteReserve,
+        globalConfig,
+        baseMintAccount,
+        ...pinnedPool,
+        feeConfig: pinnedFeeConfig,
+      });
+
     // https://solscan.io/tx/2RvDKD7vfd5bGZ6TLBu4Xm1zhyjUxe1gmFLmHGoFSskssqTuGQk1hD7cvR6UWkqU96CBu5eYnpXodhz4PjVNThcX?cluster=devnet
-    const poolKey = new PublicKey(
-      "Eo7kU23fKzYbZux6tKcaosFyr7AfJucijzRpNwPrL9G6",
-    );
-    const baseReserve = new BN(1_000_000_000_000_000);
-    const quoteReserve = new BN(1_381_503_388);
-    const base = new BN(306_127_676_981_862);
-    const quote = new BN(617_120_563);
-    const slippage = 0;
-
-    it("buyBaseInput should compute quote + fees + slippage correctly", async () => {
-      const pool = await sdk.fetchPool(poolKey);
-
-      const result = buyBaseInput({
-        base,
-        slippage,
-        baseReserve,
-        quoteReserve,
-        globalConfig,
-        baseMintAccount,
-        baseMint: pool.baseMint,
-        coinCreator: pool.coinCreator,
-        creator: pool.creator,
-        feeConfig: await sdk.fetchFeeConfigAccount(),
-      });
-
-      const expectedQuote = quote.addn(1).toString();
-      expect(result.uiQuote.toString()).eq(expectedQuote);
-      expect(result.maxQuote.toString()).eq(expectedQuote);
-    });
-
-    it("buyQuoteInput should compute quote + fees + slippage correctly", async () => {
-      const pool = await sdk.fetchPool(poolKey);
-
-      const result = buyQuoteInput({
-        quote,
-        slippage,
-        baseReserve,
-        quoteReserve,
-        globalConfig,
-        baseMintAccount,
-        baseMint: pool.baseMint,
-        coinCreator: pool.coinCreator,
-        creator: pool.creator,
-        feeConfig: await sdk.fetchFeeConfigAccount(),
-      });
-
-      expect(result.base.toString()).eq(base.toString());
-    });
-  });
-
-  describe("debug quote errors2", () => {
     // https://solscan.io/tx/39xg5JpDUAhxPEQf1iyab5hRKLQeg3TAsQ5Tis1z2P4hzzS3b9vhbuTdiLBr4PAjn6XscUfj1CcQ6cmbRca6pCsd?cluster=devnet
-    const poolKey = new PublicKey(
-      "Eo7kU23fKzYbZux6tKcaosFyr7AfJucijzRpNwPrL9G6",
-    );
-    const baseReserve = new BN(1_000_000_000_000_000);
-    const quoteReserve = new BN(1_381_908_988);
-    const base = new BN(66_703_004_162_116);
-    const quote = new BN(100_000_000);
-    const slippage = 0;
+    const cases = [
+      {
+        name: "tx 2RvDKD7v",
+        quoteReserve: new BN(1_381_503_388),
+        base: new BN(306_127_676_981_862),
+        quote: new BN(617_120_563),
+        // The on-chain buy of `base` paid quote + 1 (ceil rounding on the fee lines).
+        quotePaidForBase: new BN(617_120_564),
+      },
+      {
+        name: "tx 39xg5JpD",
+        quoteReserve: new BN(1_381_908_988),
+        base: new BN(66_703_004_162_116),
+        quote: new BN(100_000_000),
+        quotePaidForBase: new BN(100_000_002),
+      },
+    ];
 
-    // AZhWzPYTxCgb6QcSRCSN8kBA57n3jvAneJoUbGmZpump
+    for (const c of cases) {
+      it(`buyBaseInput reproduces what ${c.name} paid`, () => {
+        const result = priceBase(c.base, c.quoteReserve);
+        expect(result.uiQuote.toString()).eq(c.quotePaidForBase.toString());
+        expect(result.maxQuote.toString()).eq(c.quotePaidForBase.toString());
+      });
 
-    function parseMint(data: Buffer): RawMint | null {
-      try {
-        return MintLayout.decode(new Uint8Array(data)) as RawMint;
-      } catch (e) {
-        console.warn("Failed to parse mint account", e);
-        return null;
-      }
+      it(`buyQuoteInput never returns a base that costs more than the ${c.name} quote budget`, () => {
+        const { base } = priceQuote(c.quote, c.quoteReserve);
+
+        // Buying exactly the returned base fits inside the budget, unlike the base of the
+        // on-chain buy above, which cost one or two units more than the quote it was sized from.
+        expect(priceBase(base, c.quoteReserve).uiQuote.lte(c.quote)).eq(true);
+        expect(base.lt(c.base)).eq(true);
+      });
+
+      it(`buyQuoteInput for ${c.name} is within two quote units of the largest affordable base`, () => {
+        const { base } = priceQuote(c.quote, c.quoteReserve);
+
+        // One quote unit is worth about baseReserve / quoteReserve base units at these reserves.
+        const oneQuoteUnitOfBase = baseReserve.div(c.quoteReserve).addn(1);
+        const aboveBudget = priceBase(base.add(oneQuoteUnitOfBase.muln(2)), c.quoteReserve);
+        expect(aboveBudget.uiQuote.gt(c.quote)).eq(true);
+      });
     }
-
-    // https://solscan.io/tx/5rYHFqLR5znTecBzPcYCErPEqv1gGT36URE81avB1WJSocvp9s7ADxH2wemQ7z26wvfHmBQmHwuQde7BtukakbKC?cluster=devnet#tokenBalanceChange
-    it("buyBaseInput should compute quote + fees + slippage correctly", async () => {
-      const pool = await sdk.fetchPool(poolKey);
-
-      const baseMintAccount = parseMint(
-        (await connection.getAccountInfo(pool.baseMint))!.data,
-      )!;
-
-      const result = buyBaseInput({
-        base,
-        slippage,
-        baseReserve,
-        quoteReserve,
-        globalConfig: await sdk.fetchGlobalConfigAccount(),
-        baseMintAccount,
-        baseMint: pool.baseMint,
-        coinCreator: pool.coinCreator,
-        creator: pool.creator,
-        feeConfig: await sdk.fetchFeeConfigAccount(),
-      });
-
-      const expectedQuote = quote.addn(2).toString();
-      expect(result.uiQuote.toString()).eq(expectedQuote);
-      expect(result.maxQuote.toString()).eq(expectedQuote);
-    });
-
-    it("buyQuoteInput should compute quote + fees + slippage correctly", async () => {
-      const pool = await sdk.fetchPool(poolKey);
-
-      const result = buyQuoteInput({
-        quote,
-        slippage,
-        baseReserve,
-        quoteReserve,
-        globalConfig,
-        baseMintAccount,
-        baseMint: pool.baseMint,
-        coinCreator: pool.coinCreator,
-        creator: pool.creator,
-        feeConfig: await sdk.fetchFeeConfigAccount(),
-      });
-
-      const expectedBase = base;
-      expect(result.base.toString()).eq(expectedBase.toString());
-
-      const result2 = buyBaseInput({
-        base: expectedBase,
-        slippage,
-        baseReserve,
-        quoteReserve,
-        globalConfig,
-        baseMintAccount,
-        baseMint: pool.baseMint,
-        coinCreator: pool.coinCreator,
-        creator: pool.creator,
-        feeConfig: await sdk.fetchFeeConfigAccount(),
-      });
-
-      const expectedQuote = quote.addn(2).toString();
-      expect(result2.uiQuote.toString()).eq(expectedQuote);
-      expect(result2.maxQuote.toString()).eq(expectedQuote);
-    });
   });
+
 
   it("should fail if base > baseReserve", () => {
     const baseReserve = new BN(1_000_000);

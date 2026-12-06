@@ -9,6 +9,7 @@
  */
 module.exports = {
   testEnvironment: "node",
+  globalSetup: "<rootDir>/jest.global-setup.js",
   roots: ["<rootDir>/src"],
   testMatch: ["**/__tests__/**/*.spec.ts"],
   transform: {

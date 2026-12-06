@@ -26,7 +26,13 @@ import {
 // `PumpAmmSdk` wrapper passes (`quoteMint`, `isMayhemMode`,
 // `virtualQuoteReserves` from the decoded pool), so a USDC pool is priced on
 // the stable schedule here, as on-chain.
-describe("buyQuoteInput matches on-chain simulation (USDC quote)", () => {
+// Needs a local validator on 127.0.0.1:8899 with the mainnet pump-amm accounts cloned in. The jest
+// global setup probes it; without one this suite is skipped rather than failing on a timeout.
+const describeWithValidator = process.env.PUMP_SWAP_LOCAL_VALIDATOR
+  ? describe
+  : describe.skip;
+
+describeWithValidator("buyQuoteInput matches on-chain simulation (USDC quote)", () => {
   const connection = new Connection("http://127.0.0.1:8899", "confirmed");
   const sdk = new OnlinePumpAmmSdk(connection);
 
