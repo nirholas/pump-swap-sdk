@@ -4,7 +4,7 @@ Operating notes for AI coding agents (Claude Code, Codex, Cursor, Copilot and ot
 
 ## What this repository is
 
-SDK for interacting with Pump Swap [PumpFun] AMM protocol on Solana
+TypeScript SDK for PumpSwap, the pump.fun AMM on Solana: quotes and instruction builders that return `TransactionInstruction[]`
 
 - Source: https://github.com/nirholas/pump-swap-sdk
 - Primary language: TypeScript
@@ -12,11 +12,11 @@ SDK for interacting with Pump Swap [PumpFun] AMM protocol on Solana
 
 ## Repository layout
 
-- `docs/`
-- `src/`
-- `README.md`
-- `LICENSE`
-- `package.json`
+- `src/`: the SDK (`sdk/` builders and pricing, `idl/pump_amm.json`, `types/`) and its specs in `src/__tests__/`
+- `docs/`: the static documentation site deployed to Cloudflare Pages (see `docs/DEPLOYMENT.md`), plus `getting-started.md` and `examples.md`
+- `plugins/pumpswap-sdk/`: a Claude Code skill plugin, listed in `.claude-plugin/marketplace.json`
+- `README.md`, `llms.txt`, `llms-full.txt`: `llms-full.txt` (and `docs/llms-full.txt`) inline the README, regenerate with `npm run build:llms`
+- `LICENSE`, `package.json`
 
 ## Setup
 
@@ -33,8 +33,9 @@ npm install
 | lint | `npm run lint` |
 | typecheck | `npm run typecheck` |
 | format | `npm run format` |
+| regenerate llms-full.txt | `npm run build:llms` |
 
-Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
+Node `^22.20.0 || >=24.5.0` (see `engines`). `npm test` passes offline: the local-validator suite skips itself when `127.0.0.1:8899` does not answer. Run the test and lint commands above before you consider a change finished. If a command fails on code you did not touch, say so in your report instead of silently skipping it.
 
 ## Conventions
 

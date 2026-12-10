@@ -1,12 +1,13 @@
 # pump-swap-sdk
 
-> SDK for interacting with Pump Swap [PumpFun] AMM protocol on Solana
+> TypeScript SDK for PumpSwap, the pump.fun AMM on Solana: quotes and instruction builders that return `TransactionInstruction[]`
 
-pump-swap-sdk is an open-source repository by nirholas, part of the three.ws ecosystem.
+pump-swap-sdk mirrors the `@pump-fun/pump-swap-sdk` npm package (2.1.0 source; npm latest is 2.2.0). MIT licensed, no API key, it never signs or sends transactions.
 
 ## Docs
 
 - [README](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md): install, usage and reference
+- [Documentation site](https://pump-swap-sdk.modelcontextprotocol.name/): landing page for this SDK
 - [Installation](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md#installation)
 - [Usage](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md#usage)
 - [Create pool](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md#create-pool)
@@ -16,6 +17,7 @@ pump-swap-sdk is an open-source repository by nirholas, part of the three.ws eco
 - [Multi-hop routes](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md#multi-hop-routes)
 - [Withdraw](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md#withdraw)
 - [AGENTS.md](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/AGENTS.md): guidance for coding agents
+- [FAQ](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md#faq)
 - [Full text for LLMs](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/llms-full.txt): the README inlined
 
 ## Project
@@ -23,6 +25,7 @@ pump-swap-sdk is an open-source repository by nirholas, part of the three.ws eco
 - [Source](https://github.com/nirholas/pump-swap-sdk)
 - [Issues](https://github.com/nirholas/pump-swap-sdk/issues)
 - [Discussions](https://github.com/nirholas/pump-swap-sdk/discussions)
-- [Homepage](https://github.com/nirholas/pump-swap-sdk)
+- [npm package](https://www.npmjs.com/package/@pump-fun/pump-swap-sdk)
+- [Homepage](https://pump-swap-sdk.modelcontextprotocol.name/)
 - [three.ws](https://three.ws): the platform this is part of
 - [All repositories by nirholas](https://github.com/nirholas/nirholas#readme)
