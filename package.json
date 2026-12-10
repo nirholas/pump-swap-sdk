@@ -60,7 +60,6 @@
   "devDependencies": {
     "@babel/preset-env": "^7.22.20",
     "@babel/preset-typescript": "^7.22.15",
-    "@semantic-release/git": "^10.0.1",
     "@types/chai": "^4.3.6",
     "@types/jest": "^30.0.0",
     "@types/node": "^20.8.2",
@@ -72,7 +71,6 @@
     "jest": "^30.5.2",
     "prettier": "^3.0.3",
     "rimraf": "^5.0.5",
-    "semantic-release": "^25.0.8",
     "ts-jest": "^29.1.1",
     "ts-node": "^10.9.2",
     "tsup": "^8.3.6",
@@ -91,22 +89,6 @@
       "path": "./node_modules/cz-conventional-changelog"
     }
   },
-  "release": {
-    "plugins": [
-      "@semantic-release/commit-analyzer",
-      "@semantic-release/release-notes-generator",
-      "@semantic-release/npm"
-    ],
-    "branches": [
-      {
-        "name": "main"
-      },
-      {
-        "name": "devnet",
-        "prerelease": true
-      }
-    ]
-  },
   "overrides": {
     "glob": "^14.0.6",
     "undici@^6": "^6.29.1",
@@ -119,7 +101,6 @@
     "esbuild@~0.27": "^0.28.1",
     "uuid@^8": "^11.1.1",
     "minimatch@^9": "^11.0.1",
-    "npm@^11": "^11.21.2",
     "jayson@^4": "^5.0.0",
     "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
   }
