@@ -4,7 +4,7 @@ title: "pump-swap-sdk"
 abstract: "SDK for interacting with Pump Swap [PumpFun] AMM protocol on Solana"
 license: MIT
 repository-code: "https://github.com/nirholas/pump-swap-sdk"
-url: "https://three.ws"
+url: "https://pump-swap-sdk.modelcontextprotocol.name/"
 authors:
   - name: three.ws
     website: "https://three.ws"

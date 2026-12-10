@@ -5,9 +5,12 @@
 <!-- /three.ws:badges -->
 
 
-**Docs: https://sdk.pumpk.it/** · [Getting started](docs/getting-started.md) · [Examples](docs/examples.md)
+**Docs: https://pump-swap-sdk.modelcontextprotocol.name/** · [Getting started](docs/getting-started.md) · [Examples](docs/examples.md)
 
-TypeScript SDK for the Pump Swap AMM program (`pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA`).
+pump-swap-sdk is a TypeScript SDK for PumpSwap, the pump.fun AMM on Solana (program
+`pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA`). It prices swaps and liquidity changes and builds
+the swap, deposit, withdraw, creator-fee and multi-hop instructions as `TransactionInstruction[]`
+that you sign and send yourself.
 
 - `PumpAmmSdk` (singleton `PUMP_AMM_SDK`) builds instructions and decodes accounts fully
   offline from a "Solana state" object.
@@ -19,12 +22,15 @@ TypeScript SDK for the Pump Swap AMM program (`pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSw
   and fee helpers (`computeFeesBps`, `feesForQuoteMint`, `poolMarketCap`, ...) are exported
   from the package root for callers that keep their own state.
 
-> This repository mirrors the published
-> [`@pump-fun/pump-swap-sdk`](https://www.npmjs.com/package/@pump-fun/pump-swap-sdk) package:
-> `src/` and `dist/` are the 2.1.0 release byte for byte, matching the October 2026 PumpSwap
-> program (v2 trades, multi-hop routes, fee sweeps, signed `virtual_quote_reserves`). The
-> repository adds a TypeScript and Jest setup to run the upstream specs, plus its own specs for
-> the v2 builders and negative virtual reserves. See [Development](#development).
+> This repository mirrors the
+> [`@pump-fun/pump-swap-sdk`](https://www.npmjs.com/package/@pump-fun/pump-swap-sdk) package at
+> 2.1.0 (matching the October 2026 PumpSwap program: v2 trades, multi-hop routes, fee sweeps,
+> signed `virtual_quote_reserves`). `src/` equals the published 2.1.0 source apart from lint-only
+> edits (`const` for `let`, `unknown` for `any`, an unused import dropped). The npm `latest` tag
+> is 2.2.0 (published 2026-10-19), which adds Token-2022 transfer-fee quotes and is not synced
+> here yet, so `npm install` gets 2.2.0 while this README documents 2.1.0. The repository adds a
+> TypeScript and Jest setup to run the upstream specs, plus its own specs for the v2 builders and
+> negative virtual reserves. See [Development](#development).
 
 ## Installation
 
@@ -40,6 +46,11 @@ import { OnlinePumpAmmSdk, PUMP_AMM_SDK } from "@pump-fun/pump-swap-sdk";
 
 const connection = new Connection(rpcUrl);
 const onlineSdk = new OnlinePumpAmmSdk(connection);
+
+// Fetch the pool state once, then build a buy offline: spend `quote` at 1% slippage
+const swapState = await onlineSdk.swapSolanaState(poolKey, user);
+const instructions = await PUMP_AMM_SDK.buyQuoteInput(swapState, quote, 1);
+// Put `instructions` in a transaction, sign it and send it with your wallet
 ```
 
 All amounts are `BN`s in the raw base units of the mint they refer to (lamports for wSOL,
@@ -710,6 +721,66 @@ npm test            # jest, specs in src/__tests__
   only fails when that code path runs.
 - `dist/` is gitignored. `npm run build` (tsup) emits it, and the jest global setup builds it when
   it is missing, because `packageTypings.spec.ts` checks the published declarations.
+
+## FAQ
+
+### What is pump-swap-sdk?
+
+A TypeScript SDK for the PumpSwap AMM program on Solana (`pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA`).
+It quotes swaps, deposits and withdrawals, and builds the instructions for them, for creator-fee
+collection, fee sweeps and multi-hop routes. It also decodes the program's pool, global-config and
+fee-config accounts.
+
+### Does it send transactions or hold keys?
+
+No. Every builder returns `TransactionInstruction[]` and never signs or sends. You add the
+instructions to a transaction, sign it with your own wallet and send it through your own RPC.
+
+### Is it free? Does it need an API key?
+
+The SDK is MIT licensed and free to use. It needs no API key, only a Solana RPC endpoint for
+`OnlinePumpAmmSdk` (`new Connection(rpcUrl)`). The offline `PUMP_AMM_SDK` needs no network at all
+once you hold the state objects. Trades pay the pool's protocol, creator and LP fees, which the
+pure functions (`buyBaseInput`, `sellBaseInput`, ...) include in their quotes, plus normal Solana
+transaction fees.
+
+### How do I install it?
+
+`npm install @pump-fun/pump-swap-sdk`. It depends on `@solana/web3.js` 1.x, `@coral-xyz/anchor`
+0.31, `@solana/spl-token` and `bn.js`. Amounts are `BN`s in raw base units and `slippage` is a
+percentage (`1` means 1%).
+
+### Which Node.js version do I need?
+
+This repository declares `"engines": { "node": "^22.20.0 || >=24.5.0" }` for working on the code
+(`npm install`, `npm test`); the typecheck, lint, test and build commands were run on Node 24. The
+published npm package declares `node >=16` in its manifest.
+
+### Is this the official pump.fun repository?
+
+No. This repository mirrors the package `@pump-fun/pump-swap-sdk`, which is published under the
+pump-fun npm scope. It is maintained by [nirholas](https://github.com/nirholas). Its `package.json`
+is the upstream manifest and still names `github.com/pump-fun/pump-swap-sdk`, which was not
+publicly reachable on 2026-12-10, so open issues about this code here. See the note at the top
+for how far it trails npm.
+
+### How is it different from the pump.fun bonding-curve SDK?
+
+This SDK covers the AMM pools that coins trade in after they graduate from a pump bonding
+curve. Instructions of the pump program itself (for example `admin_cto`) and the pump `Global`
+quote-mint whitelist come from `@pump-fun/pump-sdk`, which this README points to where they matter.
+
+### Does it support Token-2022 and non-SOL quotes?
+
+Yes. `swapSolanaState` reads the token programs from the mint owners, so Token-2022 quotes work,
+and fee schedules follow the pool's quote mint (SOL-like, USDC, or other). See
+[Quote mints and fees](#quote-mints-and-fees). Token-2022 transfer-fee quoting arrived in npm 2.2.0.
+
+### Where are working examples?
+
+[docs/examples.md](docs/examples.md) and the sections above. Every TypeScript block in this README,
+the docs and the plugin skill is compiled against `src/index.ts` by
+`src/__tests__/docsSnippets.spec.ts`.
 
 ## License
 

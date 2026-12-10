@@ -45,10 +45,10 @@ npm test
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | `eslint src --ext .ts` |
 
-Three upstream specs need the network and fail offline: the two "debug quote errors" cases in
-`buy.spec.ts` read the live devnet fee config, and `buyQuoteSimulation.spec.ts` needs a local
-validator on `127.0.0.1:8899`. `dist/` is the published build copied from the npm tarball;
-there is no tsup config, so `npm run build` does not regenerate it.
+`buyQuoteSimulation.spec.ts` needs a local validator on `127.0.0.1:8899` with the mainnet pump-amm
+accounts cloned in; the jest global setup probes the port and skips that suite (3 tests) when nothing
+answers, so a plain `npm test` passes offline. The other suites run without a network. `dist/` is
+gitignored: `npm run build` (tsup) emits it, and the jest global setup builds it when it is missing.
 
 ## Next steps
 
