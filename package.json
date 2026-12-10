@@ -54,7 +54,7 @@
   },
   "homepage": "https://docs.pump.fun",
   "engines": {
-    "node": ">=16"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "devDependencies": {
     "@babel/preset-env": "^7.22.20",
