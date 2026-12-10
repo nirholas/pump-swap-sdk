@@ -1,0 +1,20 @@
+# pump-swap-sdk
+
+> TypeScript SDK for PumpSwap, the pump.fun AMM on Solana: quotes and instruction builders that return `TransactionInstruction[]`
+
+pump-swap-sdk mirrors the `@pump-fun/pump-swap-sdk` npm package (2.1.0 source; npm latest is 2.2.0). MIT licensed, no API key, it never signs or sends transactions. Install with `npm install @pump-fun/pump-swap-sdk`.
+
+## Docs
+
+- [Getting started](https://pump-swap-sdk.modelcontextprotocol.name/getting-started.md): install, first trade, running the checks
+- [Examples](https://pump-swap-sdk.modelcontextprotocol.name/examples.md): v2 trades, fee sweeps, multi-hop routes, quoting
+- [README](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md): full reference and migration notes
+- [FAQ](https://github.com/nirholas/pump-swap-sdk/blob/HEAD/README.md#faq)
+- [Full text for LLMs](https://pump-swap-sdk.modelcontextprotocol.name/llms-full.txt): the README inlined
+
+## Project
+
+- [Source](https://github.com/nirholas/pump-swap-sdk)
+- [npm package](https://www.npmjs.com/package/@pump-fun/pump-swap-sdk)
+- [Issues](https://github.com/nirholas/pump-swap-sdk/issues)
+- [Security policy](https://github.com/nirholas/pump-swap-sdk/security/advisories/new)
