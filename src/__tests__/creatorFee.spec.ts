@@ -14,7 +14,7 @@ import {
   NATIVE_MINT,
   RawMint,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "../sdk/token";
 import {
   GLOBAL_CONFIG_SIZE,
   OFFLINE_PUMP_AMM_PROGRAM,

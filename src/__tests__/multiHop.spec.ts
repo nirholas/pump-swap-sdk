@@ -16,7 +16,7 @@ import {
   NATIVE_MINT,
   TOKEN_2022_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "../sdk/token";
 import { OFFLINE_PUMP_AMM_PROGRAM, PUMP_AMM_SDK } from "../sdk/offlinePumpAmm";
 import { OnlinePumpAmmSdk } from "../sdk/onlinePumpAmm";
 import {

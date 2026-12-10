@@ -35,7 +35,7 @@ import {
   NATIVE_MINT,
   TOKEN_2022_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "./token";
 import { depositLpToken, depositToken0 } from "./deposit";
 import { withdraw } from "./withdraw";
 import { buyBaseInput, buyQuoteInput } from "./buy";
@@ -526,7 +526,6 @@ export class PumpAmmSdk {
           ata,
           user,
           user,
-          undefined,
           TOKEN_PROGRAM_ID,
         ),
       );
@@ -663,7 +662,6 @@ export class PumpAmmSdk {
               userBaseTokenAccount,
               user,
               user,
-              undefined,
               TOKEN_PROGRAM_ID,
             ),
           );
@@ -675,7 +673,6 @@ export class PumpAmmSdk {
               userQuoteTokenAccount,
               user,
               user,
-              undefined,
               TOKEN_PROGRAM_ID,
             ),
           );
@@ -899,7 +896,6 @@ export class PumpAmmSdk {
                 output.account,
                 user,
                 user,
-                undefined,
                 TOKEN_PROGRAM_ID,
               ),
             ]
@@ -1350,7 +1346,6 @@ export class PumpAmmSdk {
           coinCreatorTokenAccount,
           coinCreator,
           coinCreator,
-          undefined,
           TOKEN_PROGRAM_ID,
         ),
       );

@@ -7,7 +7,7 @@ import {
   VersionedTransaction,
 } from "@solana/web3.js";
 import { PumpAmmAdminSdk } from "../../sdk/pumpAmmAdmin";
-import { TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { TOKEN_PROGRAM_ID } from "../../sdk/token";
 
 const MAX_DAYS = 30;
 

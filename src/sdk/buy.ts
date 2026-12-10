@@ -1,6 +1,6 @@
 import BN from "bn.js";
 import { PublicKey } from "@solana/web3.js";
-import { RawMint } from "@solana/spl-token";
+import { RawMint } from "./token";
 import { ceilDiv, fee } from "./util";
 import { computeFeesBps } from "./fees";
 import {

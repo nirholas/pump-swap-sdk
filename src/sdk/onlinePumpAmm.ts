@@ -25,7 +25,7 @@ import {
   TOKEN_PROGRAM_ID,
   unpackAccount,
   unpackMint,
-} from "@solana/spl-token";
+} from "./token";
 import {
   CollectCoinCreatorFeeSolanaState,
   CreatePoolSolanaState,

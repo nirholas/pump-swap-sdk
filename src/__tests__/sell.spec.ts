@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import BN from "bn.js";
 import { clusterApiUrl, Connection, PublicKey } from "@solana/web3.js";
-import { NATIVE_MINT, RawMint } from "@solana/spl-token";
+import { NATIVE_MINT, RawMint } from "../sdk/token";
 import { sellBaseInput, sellQuoteInput } from "../sdk/sell";
 import { USDC_MINT } from "../sdk/fees";
 import { PUMP_FEE_PROGRAM_ID, pumpPoolAuthorityPda } from "../sdk/pda";

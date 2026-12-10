@@ -4,7 +4,7 @@ import {
   getAssociatedTokenAddressSync,
   NATIVE_MINT,
   TOKEN_2022_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "./token";
 import { Buffer } from "buffer";
 
 export const PUMP_PROGRAM_ID = new PublicKey(

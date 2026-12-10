@@ -1,6 +1,6 @@
 import BN from "bn.js";
 import { PublicKey } from "@solana/web3.js";
-import { NATIVE_MINT, TOKEN_PROGRAM_ID } from "@solana/spl-token";
+import { NATIVE_MINT, TOKEN_PROGRAM_ID } from "./token";
 import { FeeConfig, GlobalConfig, Pool } from "../types/sdk";
 import { exactQuoteInFees } from "./buy";
 import { computeFeesBps } from "./fees";

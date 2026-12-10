@@ -1,6 +1,6 @@
 import BN from "bn.js";
 import { AccountInfo, PublicKey } from "@solana/web3.js";
-import { RawAccount, RawMint } from "@solana/spl-token";
+import { RawAccount, RawMint } from "../sdk/token";
 
 export interface DepositBaseResult {
   quote: BN;

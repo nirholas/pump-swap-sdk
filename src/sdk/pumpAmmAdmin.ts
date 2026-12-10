@@ -2,7 +2,7 @@ import { Program } from "@coral-xyz/anchor";
 import BN from "bn.js";
 import { PumpAmm } from "../types/pump_amm";
 import { Connection, PublicKey, TransactionInstruction } from "@solana/web3.js";
-import { TOKEN_2022_PROGRAM_ID } from "@solana/spl-token";
+import { TOKEN_2022_PROGRAM_ID } from "./token";
 import { GLOBAL_CONFIG_PDA, PUMP_MINT } from "./pda";
 import { getPumpAmmProgram } from "./util";
 import { PUMP_AMM_SDK } from "./offlinePumpAmm";

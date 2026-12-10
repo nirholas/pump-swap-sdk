@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import BN from "bn.js";
 import { PublicKey } from "@solana/web3.js";
-import { NATIVE_MINT, NATIVE_MINT_2022 } from "@solana/spl-token";
+import { NATIVE_MINT, NATIVE_MINT_2022 } from "../sdk/token";
 import {
   calculateFeeTier,
   computeFeesBps,

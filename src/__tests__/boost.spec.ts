@@ -1,7 +1,7 @@
 import { expect } from "chai";
 import BN from "bn.js";
 import { PublicKey } from "@solana/web3.js";
-import { RawMint } from "@solana/spl-token";
+import { RawMint } from "../sdk/token";
 import { buyQuoteInput } from "../sdk/buy";
 import { sellBaseInput, sellQuoteInput } from "../sdk/sell";
 import { createFeeConfigFromGlobalConfig } from "./utils";

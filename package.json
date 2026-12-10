@@ -78,7 +78,7 @@
   },
   "dependencies": {
     "@coral-xyz/anchor": "^0.31.1",
-    "@solana/spl-token": "^0.4.9",
+    "@solana/buffer-layout": "^4.0.1",
     "@solana/web3.js": "^1.98.2",
     "@types/bn.js": "^5.1.6",
     "bn.js": "^5.2.2",

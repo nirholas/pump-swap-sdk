@@ -4,7 +4,7 @@ import { clusterApiUrl, Connection, PublicKey } from "@solana/web3.js";
 import {
   NATIVE_MINT,
   RawMint,
-} from "@solana/spl-token";
+} from "../sdk/token";
 import { buyBaseInput, buyQuoteInput } from "../sdk/buy";
 import { USDC_MINT } from "../sdk/fees";
 import { PUMP_FEE_PROGRAM_ID, pumpPoolAuthorityPda } from "../sdk/pda";

@@ -13,7 +13,7 @@ import {
   RawMint,
   TOKEN_2022_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
+} from "../sdk/token";
 import { PUMP_AMM_SDK } from "../sdk/offlinePumpAmm";
 import {
   coinCreatorVaultAuthorityPda,

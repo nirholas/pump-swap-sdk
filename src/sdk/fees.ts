@@ -1,6 +1,6 @@
 import BN from "bn.js";
 import { PublicKey } from "@solana/web3.js";
-import { NATIVE_MINT, NATIVE_MINT_2022 } from "@solana/spl-token";
+import { NATIVE_MINT, NATIVE_MINT_2022 } from "./token";
 import { FeeConfig, Fees, FeeTier, GlobalConfig } from "../types/sdk";
 import { isPumpPool, poolMarketCap } from "./util";
 

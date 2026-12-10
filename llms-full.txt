@@ -369,8 +369,8 @@ import {
   NATIVE_MINT,
   TOKEN_2022_PROGRAM_ID,
   TOKEN_PROGRAM_ID,
-} from "@solana/spl-token";
-import { USDC_MINT } from "@pump-fun/pump-swap-sdk";
+  USDC_MINT,
+} from "@pump-fun/pump-swap-sdk";
 
 // Collect: SOL-quoted coins (unchanged call) ...
 const solState = await onlineSdk.collectCoinCreatorFeeSolanaState(coinCreator);
@@ -746,7 +746,7 @@ transaction fees.
 ### How do I install it?
 
 `npm install @pump-fun/pump-swap-sdk`. It depends on `@solana/web3.js` 1.x, `@coral-xyz/anchor`
-0.31, `@solana/spl-token` and `bn.js`. Amounts are `BN`s in raw base units and `slippage` is a
+0.31, `@solana/buffer-layout` and `bn.js`. Amounts are `BN`s in raw base units and `slippage` is a
 percentage (`1` means 1%).
 
 ### Which Node.js version do I need?
